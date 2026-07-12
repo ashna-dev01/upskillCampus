@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title> 📝 My Blog CMS</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        <a href="{{ url_for('add_post') }}">Add Post</a>
+    </nav>
+
+    {% block content %}
+    {% endblock %}
+    <footer>
+        <p>© 2026 My Blog CMS | Built with Flask</p>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>My Blog Posts</h1>
+
+{% if posts %}
+
+{% for post in posts %}
+<div class="post-card">
+    <h2>
+        <a href="/post/{{ post.id }}">
+            {{ post.title }}
+        </a>
+    </h2>
+    <p>Created: {{ post.created_at.strftime('%d-%m-%Y') }}</p>
+    <p>{{ post.content[:100] }}{% if post.content|length > 100 %}...{% endif %}</p>
+
+    <a href="{{ url_for('view_post', id=post.id) }}" class="read-btn">
+        Read More
+    </a>
+    <a href="/edit/{{ post.id }}" class="edit-btn">Edit</a>
+    <a href="{{ url_for('delete_post', id=post.id) }}" class="delete-btn"
+        onclick="return confirm('Are you sure you want to delete this post?')">
+        Delete
+    </a>
+</div>
+{% endfor %}
+{% else %}
+<p>No posts available.</p>
+<p>Click <strong>Add Post</strong> to create your first blog post.</p>
+{% endif %}
+{% endblock %}
